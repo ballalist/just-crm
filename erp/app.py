@@ -403,7 +403,7 @@ class App:
 def make_handler(app):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
-        server_version = "KrobERP"
+        server_version = "JustCRM"
         sys_version = ""
 
         def log_message(self, *a):

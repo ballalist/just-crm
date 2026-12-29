@@ -6,11 +6,11 @@
 `StockQuant._get_available_quantity`, `AccountMove._compute_payment_state` (ส่วนต้น) และ `button_draft`
 ไฟล์อื่นดูเฉพาะโครงสร้าง ไม่ได้อ่านทุกบรรทัด
 
-Odoo Community ใช้สัญญาอนุญาต LGPL-3 โค้ดใน Krob ERP เขียนใหม่จากพฤติกรรมที่พบ ไม่ได้คัดลอก
+Odoo Community ใช้สัญญาอนุญาต LGPL-3 โค้ดใน Just CRM เขียนใหม่จากพฤติกรรมที่พบ ไม่ได้คัดลอก
 
 ## สถาปัตยกรรม
 
-| กลไกใน Odoo | หลักฐานที่พบ | ใน Krob ERP |
+| กลไกใน Odoo | หลักฐานที่พบ | ใน Just CRM |
 |---|---|---|
 | ฟิลด์ส่วนใหญ่เป็นค่าคำนวณ | 492 computed และ 126 related จาก 1,092 ฟิลด์, `@api.depends` 399 จุด | `compute=` + `depends=` คำนวณใหม่ตาม path |
 | ต่อเติมโมเดลข้ามโมดูล | `sale_stock` ใช้ `_inherit` เพิ่ม 14 ฟิลด์ใน `sale.order.line` | `_inherit` |
@@ -21,7 +21,7 @@ Odoo Community ใช้สัญญาอนุญาต LGPL-3 โค้ดใ
 
 ## สถานะเอกสาร
 
-| เอกสาร | Odoo 18 | Krob ERP |
+| เอกสาร | Odoo 18 | Just CRM |
 |---|---|---|
 | `sale.order` | draft, sent, sale, cancel | draft, sent, confirmed, cancel |
 | `purchase.order` | draft, sent, to approve, purchase, done, cancel | draft, to_approve, confirmed, cancel |
@@ -57,4 +57,4 @@ Odoo Community ใช้สัญญาอนุญาต LGPL-3 โค้ดใ
 - สกุลหลักที่ไม่ใช่บาท, รายการระหว่างบริษัท
 - การรับชำระเงินออนไลน์ และแอปอื่นของ Odoo เช่น ลงนามเอกสาร แบบสอบถาม อีเลิร์นนิง ยานพาหนะ
 
-ขนาดต่างกันมาก: `account.move` ของ Odoo มี 122 ฟิลด์ 311 เมธอดในไฟล์เดียว Krob ERP เก็บเฉพาะเส้นทางหลัก
+ขนาดต่างกันมาก: `account.move` ของ Odoo มี 122 ฟิลด์ 311 เมธอดในไฟล์เดียว Just CRM เก็บเฉพาะเส้นทางหลัก

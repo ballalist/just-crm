@@ -9,7 +9,7 @@ import { Page, killTree, launch, sleep } from '../tests/ui_cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 process.env.UI_SHOTS = join(ROOT, 'docs', 'img');
-const tmp = mkdtempSync(join(tmpdir(), 'krob-doc-'));
+const tmp = mkdtempSync(join(tmpdir(), 'justcrm-doc-'));
 const base = 'http://127.0.0.1:18470';
 const server = spawn('python', ['run.py', '--port', '18470', '--db', join(tmp, 'doc.db')], { cwd: ROOT, env: { ...process.env, PYTHONUTF8: '1', PYTHONDONTWRITEBYTECODE: '1' } });
 let browser, cookie = '', mark = 0;

@@ -16,7 +16,7 @@ if __name__ == "__main__":
     app = App(a.db, demo=not a.no_demo)
     srv = serve(app, port=a.port)
     url = f"http://localhost:{a.port}"
-    print(f"Krob ERP: {url}  (Ctrl+C to stop)", flush=True)
+    print(f"Just CRM: {url}  (Ctrl+C to stop)", flush=True)
     if a.open:
         import webbrowser
         webbrowser.open(url)

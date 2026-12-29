@@ -1329,7 +1329,7 @@ class TestTools(unittest.TestCase):
             self.assertEqual(g["srv"].server_address[0], "127.0.0.1")
             self.assertTrue(started[0].is_set())
             wb.assert_called_once_with("http://localhost:0")
-            self.assertIn("Krob ERP", out.getvalue())
+            self.assertIn("Just CRM", out.getvalue())
             self.assertEqual(g["app"].conn.execute("SELECT COUNT(*) FROM res_users").fetchone()[0], 1)
             g["app"].conn.close()
 

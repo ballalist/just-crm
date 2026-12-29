@@ -18,14 +18,14 @@ function parse(hash) {
 
 function loginPage() {
   leave = null; shown = null;
-  document.title = 'เข้าสู่ระบบ · Krob ERP';
+  document.title = 'เข้าสู่ระบบ · Just CRM';
   const u = h('input', { name: 'login', autocomplete: 'username', required: true, autofocus: true });
   const p = h('input', { name: 'password', type: 'password', autocomplete: 'current-password', required: true });
   const err = h('p', { class: 'error', role: 'alert' });
   app.replaceChildren(h('main', { class: 'login' }, h('form', { onsubmit: async (e) => {
     e.preventDefault();
     try { await post('/api/login', { login: u.value, password: p.value }); await start(); } catch (x) { err.textContent = x.message; }
-  } }, h('img', { src: '/icon.svg', alt: '', width: 48 }), h('h1', {}, 'Krob ERP'), h('label', {}, 'ชื่อผู้ใช้', u), h('label', {}, 'รหัสผ่าน', p), err, h('button', { class: 'btn primary' }, 'เข้าสู่ระบบ'),
+  } }, h('img', { src: '/icon.svg', alt: '', width: 48 }), h('h1', {}, 'Just CRM'), h('label', {}, 'ชื่อผู้ใช้', u), h('label', {}, 'รหัสผ่าน', p), err, h('button', { class: 'btn primary' }, 'เข้าสู่ระบบ'),
     h('p', { class: 'muted' }, 'บัญชีเริ่มต้นอยู่ในไฟล์ README.md ควรเปลี่ยนรหัสผ่านหลังเข้าใช้ครั้งแรก'))));
   u.focus();
 }
@@ -43,7 +43,7 @@ function shell() {
   }) }, c[1]))) }, me[1]) : null;
   const user = h('button', { class: 'nav-btn', onclick: () => popup(user, h('button', { class: 'opt', onclick: () => guard(async () => { closeMenu(); if (leave && !(await leave.leave())) return; await post('/api/logout'); S.info = null; trail = []; loginPage(); }) }, 'ออกจากระบบ')) }, S.info.user.name);
   const main = h('main', { id: 'main' });
-  app.replaceChildren(h('nav', { class: 'top no-print' }, h('a', { href: '#/', class: 'nav-btn', 'aria-label': 'แอปทั้งหมด' }, icon('grid', 20)), a ? h('b', {}, a.name) : h('b', {}, 'Krob ERP'),
+  app.replaceChildren(h('nav', { class: 'top no-print' }, h('a', { href: '#/', class: 'nav-btn', 'aria-label': 'แอปทั้งหมด' }, icon('grid', 20)), a ? h('b', {}, a.name) : h('b', {}, 'Just CRM'),
     h('div', { class: 'menu' }, a ? a.items.map((it, i) => h('a', { href: `#/menu/${a.id}/${i}`, class: ctx.idx === i ? 'on' : '' }, it.name)) : null), firm, user), main);
   return main;
 }
@@ -51,7 +51,7 @@ function shell() {
 function crumbs() {
   const cur = h('b', {}, trail.at(-1)?.title || '…');
   const el = h('span', { class: 'crumbs' }, trail.slice(0, -1).slice(-3).map((t) => [h('a', { href: t.hash }, t.title), h('span', { class: 'muted' }, '/')]), cur);
-  return { el, set: (t) => { cur.textContent = t; document.title = t + ' · Krob ERP'; const x = trail.at(-1); if (x) { x.title = t; x.hash = location.hash || '#/'; } keep(); } };
+  return { el, set: (t) => { cur.textContent = t; document.title = t + ' · Just CRM'; const x = trail.at(-1); if (x) { x.title = t; x.hash = location.hash || '#/'; } keep(); } };
 }
 const keep = () => { sessionStorage.nav = JSON.stringify({ trail, ctx }); };
 

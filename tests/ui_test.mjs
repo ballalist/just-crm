@@ -11,7 +11,7 @@ import { Page, coverageReport, killTree, launch, sleep } from './ui_cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const XSS = '<img src=x onerror=window.__xss=1>';
-const tmp = mkdtempSync(join(tmpdir(), 'krob-ui-'));
+const tmp = mkdtempSync(join(tmpdir(), 'justcrm-ui-'));
 let passed = 0, serverLog = '', server, browser, p, base, cookie, today;
 const failures = [];
 
@@ -587,7 +587,7 @@ scenario('form: create, required, autosave, discard, copy, delete', async () => 
   const r = await read('res.partner', id);
   same('all editors stored', [r.name, r.kind, r.phone, r.payment_days, r.supplier, r.note, r.tag_ids.map((t) => t[1])], [MARK, 'person', '081-111-2222', 15, true, `หมายเหตุ ${MARK}`, ['ป้ายใหม่']]);
   check('save buttons hidden when clean', !(await p.text('.control button')).includes('บันทึก'));
-  check('title shows markup as text', await p.eval(() => document.title) === MARK + ' · Krob ERP');
+  check('title shows markup as text', await p.eval(() => document.title) === MARK + ' · Just CRM');
   // chatter
   await p.click(['.chatter button', 'เพิ่มบันทึก']);
   await toastHas('empty comment refused', 'กรุณาพิมพ์ข้อความ');
